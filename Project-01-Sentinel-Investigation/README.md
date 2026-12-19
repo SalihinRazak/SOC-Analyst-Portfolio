@@ -11,7 +11,7 @@ Investigate security alerts (e.g., suspicious login / brute force attempts) usin
 - To be mapped after log analysis.
 
 ## Deliverables
-- [ ] Dataset / sample logs
-- [ ] KQL queries
+- [x] Dataset / sample logs
+- [x] KQL queries
 - [ ] Screenshots
-- [ ] Incident Report (`Incident-Report.md`)
+- [x] Incident Report (`Incident-Report.md`)
