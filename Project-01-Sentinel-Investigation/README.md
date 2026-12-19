@@ -9,8 +9,8 @@ Investigate security alerts (e.g., suspicious login / brute force attempts) usin
 - Optional: live Azure / Log Analytics ingestion for dashboard screenshots
 
 ## MITRE ATT&CK
-- **T1110 (Brute Force)** — Credential Access (repeated `4625` failures)
-- **T1078 (Valid Accounts)** — Initial Access / Defense Evasion (`4624` success after failures)
+- **T1110 (Brute Force)** - Credential Access (repeated `4625` failures)
+- **T1078 (Valid Accounts)** - Initial Access / Defense Evasion (`4624` success after failures)
 
 ## Deliverables
 - [x] Dataset / sample logs
