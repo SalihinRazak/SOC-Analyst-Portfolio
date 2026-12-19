@@ -4,11 +4,13 @@
 Investigate security alerts (e.g., suspicious login / brute force attempts) using KQL, classify verdicts (True Positive / False Positive), map to MITRE ATT&CK, and document findings.
 
 ## Environment
-- Cloud / Log Analytics / Microsoft Sentinel (lab setup in progress)
-- Browser-based workflow (no local heavy VM)
+- Browser-based investigation using GitHub and sample authentication logs (no local heavy VM on 8GB RAM)
+- KQL detection logic authored for Microsoft Sentinel / Log Analytics (`SecurityEvent` reference)
+- Optional: live Azure / Log Analytics ingestion for dashboard screenshots
 
 ## MITRE ATT&CK
-- To be mapped after log analysis.
+- **T1110 (Brute Force)** — Credential Access (repeated `4625` failures)
+- **T1078 (Valid Accounts)** — Initial Access / Defense Evasion (`4624` success after failures)
 
 ## Deliverables
 - [x] Dataset / sample logs
