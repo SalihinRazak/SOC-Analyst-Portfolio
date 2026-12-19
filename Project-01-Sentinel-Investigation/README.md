@@ -15,5 +15,5 @@ Investigate security alerts (e.g., suspicious login / brute force attempts) usin
 ## Deliverables
 - [x] Dataset / sample logs
 - [x] KQL queries
-- [ ] Screenshots
+- [x] Screenshots
 - [x] Incident Report (`Incident-Report.md`)
