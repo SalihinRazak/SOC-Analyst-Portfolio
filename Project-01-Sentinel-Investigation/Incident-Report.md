@@ -1,4 +1,4 @@
-# Incident Report — INC-001
+# Incident Report - INC-001
 
 - **Incident Type:** Brute-Force Attempt Followed by Successful Logon
 - **Severity:** High (Possible account takeover: data breach unconfirmed)
