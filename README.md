@@ -1,11 +1,33 @@
 # SOC Analyst Portfolio
 
-Practical SOC investigation projects focusing on log triage, detection logic (KQL), MITRE ATT&CK mapping, and incident reporting.
+Aspiring SOC Analyst | IT Support Specialist | CompTIA Security+
+
+## About Me
+I'm building a practical SOC Analyst portfolio documenting SIEM investigations, KQL detection logic, MITRE ATT&CK mapping, and incident reporting. My focus is on log triage, detection engineering, and clear investigation documentation — grounded in evidence, not assumptions.
+
+## Technical Skills
+- **SIEM:** Microsoft Sentinel
+- **Query Language:** KQL (Kusto Query Language)
+- **Log Analysis:** Windows Security Event Logs (4625, 4624)
+- **Frameworks:** MITRE ATT&CK
+- **Documentation:** Incident reports, investigation timelines, verdict rationale
+
+## Tools & Technologies
+Microsoft Sentinel · KQL · Windows Event Logs · MITRE ATT&CK · GitHub
 
 ## Projects
 1. **[Project 01: Security Alert Investigation (Microsoft Sentinel)](./Project-01-Sentinel-Investigation/)**
    - Focus: Brute-force detection (`4625`) followed by successful logon (`4624`), triage board screenshot, KQL reference, and `INC-001` report.
-   - MITRE ATT&CK: `T1110` (Brute Force), `T1078` (Valid Accounts).
+   - Verdict: Suspicious — Requires Further Investigation (confidence: Medium)
+   - MITRE ATT&CK: `T1110` (Brute Force), `T1078` (Valid Accounts)
+
+## Certifications
+- CompTIA Security+
+
+## Learning Roadmap
+- Project 02: Phishing Email Investigation
+- Project 03: Windows Event Log Analysis
+- SC-200 (Microsoft Security Operations Analyst) — in progress
 
 ## Notes
 - No sensitive, personal, or employer-confidential data is uploaded.
