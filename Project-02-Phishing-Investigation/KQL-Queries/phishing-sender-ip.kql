@@ -1,8 +1,14 @@
-// Detect emails from known malicious sender IP
-// MITRE ATT&CK: T1566.002
+// Phishing Email Detection — IOC-Based
+// Detects emails from known malicious sender IP.
+// MITRE ATT&CK: T1566.002 (Spearphishing Link)
+//
+// NOTE: Query logic reviewed against synthetic EmailEvents schema.
+// Not executed in a live Sentinel tenant.
 
+let MaliciousIPs = dynamic(["185.220.101.4"]);
 EmailEvents
 | where TimeGenerated > ago(7d)
-| where SenderIPv4 == "185.220.101.4"
-| project TimeGenerated, SenderFromAddress, RecipientEmailAddress, Subject, SenderIPv4, DeliveryAction
+| where SenderIPv4 in (MaliciousIPs)
+| project TimeGenerated, SenderFromAddress, RecipientEmailAddress, Subject,
+          SenderIPv4, DeliveryAction
 | sort by TimeGenerated desc

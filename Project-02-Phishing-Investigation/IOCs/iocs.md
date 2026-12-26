@@ -1,5 +1,7 @@
 # Indicators of Compromise (IOCs)
 
+> Simulated training scenario — synthetic phishing sample.
+
 ## Email Indicators
 
 | Type | Value | Notes |
@@ -27,6 +29,9 @@
 
 ## MITRE ATT&CK Mapping
 
-- T1566.001 — Phishing: Spearphishing Attachment (lure email)
-- T1566.002 — Phishing: Spearphishing Link (credential URL)
-- T1078 — Valid Accounts (potential credential compromise)
+| Technique | ID | Status |
+|-----------|----|--------|
+| Phishing: Spearphishing Link | T1566.002 | Confirmed (observed) |
+| Valid Accounts | T1078 | Potential impact (not confirmed) |
+
+> Note: `T1566.001` (Spearphishing Attachment) is **not** applicable because the sample uses a URL, not an attachment.
