@@ -1,6 +1,10 @@
 // Phishing Email Detection — Behaviour-Based
-// Detects suspicious email patterns without relying on hardcoded domains.
+// Detects suspicious email patterns using rule-based heuristics.
 // MITRE ATT&CK: T1566.002 (Spearphishing Link)
+//
+// SCHEMA NOTE: Written for Microsoft Defender XDR / Sentinel EmailEvents.
+// Column `ReplyTo` is used (not `ReplyToAddress`).
+// Authentication check uses `AuthenticationDetails` — validate against your tenant schema.
 //
 // NOTE: Query logic reviewed against synthetic EmailEvents schema.
 // Not executed in a live Sentinel tenant.
@@ -10,10 +14,12 @@ EmailEvents
 | where ThreatTypes has "Phish"
     or Subject has_any ("Urgent", "password expires", "verify your account", "account suspension")
 | extend SenderDomain = tostring(split(SenderFromAddress, "@")[1])
-| extend ReplyToDomain = iff(isempty(ReplyToAddress), "", tostring(split(ReplyToAddress, "@")[1]))
+| extend ReplyToDomain = iff(isempty(ReplyTo), "", tostring(split(ReplyTo, "@")[1]))
 | where isempty(ReplyToDomain) or SenderDomain != ReplyToDomain
 | where SenderDomain !endswith "microsoft.com"
     and SenderDomain has_any ("microsoft", "office", "login", "verify", "secure", "support")
+| extend AuthFailure = AuthenticationDetails has_any ("spf=fail", "dmarc=fail", "dkim=fail")
+| where AuthFailure or ThreatTypes has "Phish"
 | project TimeGenerated, SenderFromAddress, RecipientEmailAddress, Subject,
-          SenderDomain, ReplyToDomain, ThreatTypes, DeliveryAction
+          SenderDomain, ReplyToDomain, AuthenticationDetails, ThreatTypes, DeliveryAction
 | sort by TimeGenerated desc

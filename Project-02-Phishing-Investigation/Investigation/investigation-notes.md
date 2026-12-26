@@ -12,60 +12,63 @@ This document explains *why* the sample email is suspicious and how each finding
 
 - **From:** `security-alert@microsoft-support-center.com`
 - The domain `microsoft-support-center.com` is not an official Microsoft domain. Attackers use lookalike domains to impersonate trusted brands.
-- **Impact:** Strong indicator of spoofing; raises suspicion immediately.
+- **Assessment:** Strongly indicates potential spoofing and email impersonation.
 
 ### 2. Reply-To mismatch
 
 - **From:** `security-alert@microsoft-support-center.com`
 - **Reply-To:** `attacker@mail-drop.ru`
 - The Reply-To address points to a completely different domain (`mail-drop.ru`). Legitimate Microsoft emails would not use an unrelated Reply-To domain.
-- **Impact:** Indicates the attacker wants replies to go to a controlled mailbox, not the spoofed sender.
+- **Assessment:** Supports the assessment of spoofing intent. The attacker likely wants replies directed to a controlled mailbox.
 
 ### 3. Return-Path mismatch
 
 - **Return-Path:** `bounce@mail-drop.ru`
 - Return-Path differs from the From domain. This is common in spoofed emails where the envelope sender is different from the visible sender.
-- **Impact:** Supports the assessment of spoofing.
+- **Assessment:** Consistent with a spoofed email; supports the assessment of impersonation.
 
-### 4. Authentication failures
+### 4. Authentication results
 
 - **SPF:** fail
-- **DKIM:** none
+- **DKIM:** none — no DKIM signature was present in the sample
 - **DMARC:** fail
-- All three authentication checks failed. Legitimate Microsoft emails would typically pass SPF and DKIM and align with DMARC.
-- **Impact:** Strong technical evidence of spoofing.
+- SPF and DMARC authentication checks failed. No DKIM signature was present in the sample.
+- **Assessment:** SPF and DMARC failures strongly indicate potential spoofing. The absence of DKIM means no cryptographic signature was available to validate the sender.
+- Legitimate Microsoft emails would typically pass SPF and DKIM and align with DMARC.
 
 ### 5. Urgency and credential lure
 
 - **Subject:** "Urgent: Your account password expires today"
 - **Body:** "Click below to verify your account immediately" + "Failure to verify will result in account suspension."
 - The email uses urgency and fear of account suspension to pressure the user into clicking.
-- **Impact:** Classic social engineering pattern.
+- **Assessment:** Classic social engineering pattern; consistent with a phishing attempt.
 
 ### 6. Credential-harvesting URL
 
 - **URL:** `http://microsoft-support-center.com/verify?user=victim@company.com`
 - The URL uses the lookalike domain and includes the victim's email address as a parameter — typical of credential-harvesting pages.
 - It uses `http://` (not HTTPS), which is suspicious for a security-related link.
-- **Impact:** High-risk link; should be blocked.
+- **Assessment:** High-risk link; should be blocked.
 
 ### 7. Generic greeting
 
 - **Greeting:** "Dear user"
 - Legitimate Microsoft emails typically address the recipient by name.
-- **Impact:** Common phishing indicator.
+- **Assessment:** Common phishing indicator; supports the assessment.
 
 ## How findings influenced the verdict
 
 | Finding | Weight | Contribution to verdict |
 |---------|--------|--------------------------|
-| SPF/DKIM/DMARC failures | High | Confirms spoofing |
-| Reply-To mismatch | High | Confirms spoofing intent |
-| Lookalike domain | High | Confirms impersonation |
-| Credential-harvesting URL | High | Confirms phishing objective |
+| SPF/DMARC failures | High | Strongly indicates potential spoofing |
+| Reply-To mismatch | High | Supports the assessment of spoofing intent |
+| Lookalike domain | High | Supports the assessment of impersonation |
+| Credential-harvesting URL | High | Consistent with phishing objective |
 | Urgency / generic greeting | Medium | Supports social engineering assessment |
 
 **Verdict:** Phishing Confirmed — Credential Harvesting (confidence: High)
+
+> Note: The verdict is an analyst assessment based on the totality of observed evidence, not a single deterministic indicator.
 
 ## What was NOT confirmed
 

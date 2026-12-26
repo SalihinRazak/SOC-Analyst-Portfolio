@@ -6,6 +6,17 @@
 
 Investigate a reported phishing email impersonating Microsoft 365 Security, extract IOCs, map to MITRE ATT&CK, and build detection queries in Microsoft Sentinel.
 
+## Skills Demonstrated
+
+- Email Header Analysis
+- Phishing Investigation
+- IOC Extraction
+- Email Authentication Analysis (SPF, DKIM, DMARC)
+- MITRE ATT&CK Mapping
+- KQL Query Development (behaviour-based and IOC-based)
+- Incident Documentation
+- Security Incident Assessment
+
 ## Environment
 
 - Microsoft Sentinel (Log Analytics Workspace) — query logic reference
@@ -15,7 +26,7 @@ Investigate a reported phishing email impersonating Microsoft 365 Security, extr
 
 ## Scenario
 
-A user reported an email claiming their password would expire today. The email directed them to a credential-harvesting URL. The investigation confirmed SPF/DKIM/DMARC failures, a Reply-To mismatch, and a lookalike domain.
+A user reported an email claiming their password would expire today. The email directed them to a credential-harvesting URL. The investigation found SPF/DMARC failures, no DKIM signature, a Reply-To mismatch, and a lookalike domain.
 
 ## Key IOCs
 
@@ -36,9 +47,9 @@ A user reported an email claiming their password would expire today. The email d
 
 ## Detection Queries
 
-- `KQL-Queries/phishing-detection.kql` — behaviour-based detection (auth failures, Reply-To mismatch, lookalike domain)
+- `KQL-Queries/phishing-detection.kql` — behaviour-based detection (urgency keywords, Reply-To mismatch, lookalike domain, auth failure check)
 - `KQL-Queries/phishing-sender-ip.kql` — IOC-based detection (known malicious sender IP)
-- See `KQL-Queries/README.md` for testing status and notes.
+- See `KQL-Queries/README.md` for testing status, schema notes, and limitations.
 
 ## Findings
 
@@ -48,8 +59,8 @@ A user reported an email claiming their password would expire today. The email d
 
 ## Lessons Learned
 
-- SPF/DKIM/DMARC failures are strong early indicators.
-- Reply-To mismatch is a reliable phishing signal.
+- SPF/DMARC failures strongly indicate potential spoofing; DKIM `none` means no signature was present.
+- Reply-To mismatch supports the assessment of spoofing intent.
 - Lookalike domains (e.g., `microsoft-support-center.com`) are common.
 - User reporting is effective.
 - SOC reports must separate observed evidence from analyst assessment.
@@ -61,4 +72,5 @@ A user reported an email claiming their password would expire today. The email d
 - `IOCs/iocs.md` — indicators of compromise
 - `Samples/sample-phishing.eml` — sample email used for analysis
 - `KQL-Queries/` — Sentinel detection queries + README
-- `Evidence/screenshots/` — evidence screenshots (to be populated)
+- `Evidence/README.md` — screenshot index
+- `Evidence/screenshots/` — evidence screenshots
