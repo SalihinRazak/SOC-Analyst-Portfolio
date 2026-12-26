@@ -1,0 +1,20 @@
+From: "Microsoft 365 Security" <security-alert@microsoft-support-center.com>
+To: victim@company.com
+Subject: Urgent: Your account password expires today
+Date: Fri, 19 Dec 2026 01:11:01 +0000
+Message-ID: <20261219011101.abc123@microsoft-support-center.com>
+Reply-To: attacker@mail-drop.ru
+Return-Path: bounce@mail-drop.ru
+Received: from unknown (HELO mail-drop.ru) (185.220.101.4) by mx.company.com
+Authentication-Results: spf=fail; dkim=none; dmarc=fail
+Content-Type: text/html; charset="UTF-8"
+
+<html>
+<body>
+<p>Dear user,</p>
+<p>Your password will expire today. Click below to verify your account immediately:</p>
+<p><a href="http://microsoft-support-center.com/verify?user=victim@company.com">Verify Account</a></p>
+<p>Failure to verify will result in account suspension.</p>
+<p>Microsoft Security Team</p>
+</body>
+</html>

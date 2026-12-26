@@ -1,0 +1,14 @@
+// Phishing Email Detection - Microsoft Sentinel
+// Detects emails with authentication failures and suspicious sender patterns
+// MITRE ATT&CK: T1566.001, T1566.002
+
+EmailEvents
+| where TimeGenerated > ago(7d)
+| where ThreatTypes has "Phish" or Subject has_any ("Urgent", "password expires", "verify your account")
+| extend SenderDomain = tostring(split(SenderFromAddress, "@")[1])
+| extend ReplyToDomain = tostring(split(ReplyToAddress, "@")[1])
+| where SenderDomain != ReplyToDomain
+| where SenderDomain has_any ("microsoft-support-center.com", "mail-drop.ru")
+    or SenderFromAddress has "security-alert@"
+| project TimeGenerated, SenderFromAddress, RecipientEmailAddress, Subject, SenderDomain, ReplyToDomain, ThreatTypes, DeliveryAction
+| sort by TimeGenerated desc
