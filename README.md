@@ -3,7 +3,7 @@
 Aspiring SOC Analyst | IT Support Specialist | CompTIA Security+
 
 ## About Me
-I'm building a practical SOC Analyst portfolio documenting SIEM investigations, KQL detection logic, MITRE ATT&CK mapping, and incident reporting. My focus is on log triage, detection engineering, and clear investigation documentation — grounded in evidence, not assumptions.
+I'm building a practical SOC Analyst portfolio documenting SIEM investigations, KQL detection logic, MITRE ATT&CK mapping, and incident reporting. My focus is on log triage, detection engineering, and clear investigation documentation - grounded in evidence, not assumptions.
 
 ## Technical Skills
 - **SIEM:** Microsoft Sentinel
