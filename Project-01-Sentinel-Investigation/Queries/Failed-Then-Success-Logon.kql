@@ -1,3 +1,20 @@
+// ============================================================
+// Query Objective : Detect brute-force attempts (EventID 4625)
+//                   followed by a successful logon (EventID 4624)
+//                   from the same account and source IP.
+// Data Source     : SecurityEvent (Microsoft Sentinel)
+// Event IDs       : 4625 (Failed logon), 4624 (Successful logon)
+// Threshold       : >= 3 failed attempts
+// Time Window     : 5 minutes (between last failure and first success)
+// Expected Output : Account + IP pairs matching the pattern
+// Limitations     : May produce false positives from password resets,
+//                   service accounts, or authorized penetration tests.
+// Validation      : Query written for Microsoft Sentinel. Logic
+//                   validated against sample-auth-logs.csv (not
+//                   executed in a live tenant).
+// MITRE ATT&CK    : T1110 (Brute Force), T1078 (Valid Accounts)
+// ============================================================
+
 // Detect brute-force attempts followed by a successful logon (T1110 / T1078)
 let TimeWindow = 5m;
 let FailedLogons = SecurityEvent
