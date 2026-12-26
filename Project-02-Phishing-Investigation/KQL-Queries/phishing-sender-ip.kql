@@ -1,0 +1,8 @@
+// Detect emails from known malicious sender IP
+// MITRE ATT&CK: T1566.002
+
+EmailEvents
+| where TimeGenerated > ago(7d)
+| where SenderIPv4 == "185.220.101.4"
+| project TimeGenerated, SenderFromAddress, RecipientEmailAddress, Subject, SenderIPv4, DeliveryAction
+| sort by TimeGenerated desc
