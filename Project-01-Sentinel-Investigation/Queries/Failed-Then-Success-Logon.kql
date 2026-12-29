@@ -5,7 +5,7 @@
 // Data Source     : SecurityEvent (Microsoft Sentinel)
 // Event IDs       : 4625 (Failed logon), 4624 (Successful logon)
 // Threshold       : >= 3 failed attempts
-// Time Window     : 5 minutes (between last failure and first success)
+// Time Window     : Failures within 5 minutes before a successful logon
 // Expected Output : Account + IP pairs matching the pattern
 // Limitations     : May produce false positives from password resets,
 //                   service accounts, or authorized penetration tests.
@@ -15,15 +15,16 @@
 // MITRE ATT&CK    : T1110 (Brute Force), T1078 (Valid Accounts)
 // ============================================================
 
-// Detect brute-force attempts followed by a successful logon (T1110 / T1078)
-let TimeWindow = 5m;
-let FailedLogons = SecurityEvent
+// For each successful logon, count failures in the 5 minutes before it
+SecurityEvent
+| where EventID == 4624
+| project Account, IpAddress, SuccessTime = TimeGenerated
+| join kind=inner (
+    SecurityEvent
     | where EventID == 4625
-    | summarize FailCount = count(), LastFail = max(TimeGenerated) by Account, IpAddress;
-let SuccessLogons = SecurityEvent
-    | where EventID == 4624
-    | summarize SuccessCount = count(), FirstSuccess = min(TimeGenerated) by Account, IpAddress;
-FailedLogons
-| join kind=inner (SuccessLogons) on Account, IpAddress
-| where FailCount >= 3 and (FirstSuccess - LastFail) between (0s .. TimeWindow)
-| project Account, IpAddress, FailCount, SuccessCount, LastFail, FirstSuccess
+    | project Account, IpAddress, FailTime = TimeGenerated
+  ) on Account, IpAddress
+| where FailTime between ((SuccessTime - 5m) .. SuccessTime)
+| summarize FailCount = count(), FirstFail = min(FailTime), LastFail = max(FailTime)
+    by Account, IpAddress, SuccessTime
+| where FailCount >= 3
