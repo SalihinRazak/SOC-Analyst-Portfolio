@@ -10,7 +10,7 @@
 
 Detects suspicious email patterns without hardcoded domains:
 - Phishing threat type or urgency keywords in subject
-- Reply-To mismatch (including empty Reply-To handling)
+- MailFrom domain mismatch flag
 - Lookalike sender domains containing brand-related keywords
 - Excludes legitimate `microsoft.com` domains
 
