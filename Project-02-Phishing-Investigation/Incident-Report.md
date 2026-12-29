@@ -79,7 +79,7 @@ A suspicious email impersonating Microsoft 365 Security was reported by a user o
 | Behaviour-based detection query | `KQL-Queries/phishing-detection.kql` |
 | IOC-based detection query | `KQL-Queries/phishing-sender-ip.kql` |
 | KQL testing notes | `KQL-Queries/README.md` |
-| Screenshots | `Evidence/screenshots/` (to be populated) |
+| Screenshots | `Evidence/screenshots/` |
 
 ## Recommendations
 
