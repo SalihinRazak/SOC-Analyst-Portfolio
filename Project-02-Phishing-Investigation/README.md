@@ -47,7 +47,7 @@ A user reported an email claiming their password would expire today. The email d
 
 ## Detection Queries
 
-- `KQL-Queries/phishing-detection.kql` — behaviour-based detection (urgency keywords, lookalike domain, auth failure check,MailFrom mismatch flag)
+- `KQL-Queries/phishing-detection.kql` — behaviour-based detection (urgency keywords, lookalike domain, auth failure check, MailFrom mismatch flag)
 - `KQL-Queries/phishing-sender-ip.kql` — IOC-based detection (known malicious sender IP)
 - See `KQL-Queries/README.md` for testing status, schema notes, and limitations.
 
