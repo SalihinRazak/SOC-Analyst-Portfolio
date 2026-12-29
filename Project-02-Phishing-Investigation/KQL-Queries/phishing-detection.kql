@@ -13,13 +13,13 @@ EmailEvents
 | where TimeGenerated > ago(7d)
 | where ThreatTypes has "Phish"
     or Subject has_any ("Urgent", "password expires", "verify your account", "account suspension")
-| extend SenderDomain = tostring(split(SenderFromAddress, "@")[1])
-| extend ReplyToDomain = iff(isempty(ReplyTo), "", tostring(split(ReplyTo, "@")[1]))
-| where isempty(ReplyToDomain) or SenderDomain != ReplyToDomain
-| where SenderDomain !endswith "microsoft.com"
-    and SenderDomain has_any ("microsoft", "office", "login", "verify", "secure", "support")
-| extend AuthFailure = AuthenticationDetails has_any ("spf=fail", "dmarc=fail", "dkim=fail")
-| where AuthFailure or ThreatTypes has "Phish"
-| project TimeGenerated, SenderFromAddress, RecipientEmailAddress, Subject,
-          SenderDomain, ReplyToDomain, AuthenticationDetails, ThreatTypes, DeliveryAction
+| where SenderFromDomain != "microsoft.com"
+    and SenderFromDomain !endswith ".microsoft.com"
+    and SenderFromDomain has_any ("microsoft", "office", "login", "verify", "secure", "support")
+| extend Auth = parse_json(AuthenticationDetails)
+| where tostring(Auth.SPF) == "fail" or tostring(Auth.DMARC) == "fail"
+    or ThreatTypes has "Phish"
+| extend MailFromMismatch = SenderFromDomain != SenderMailFromDomain
+| project TimeGenerated, SenderFromAddress, SenderMailFromAddress, MailFromMismatch,
+          RecipientEmailAddress, Subject, AuthenticationDetails, ThreatTypes, DeliveryAction
 | sort by TimeGenerated desc
