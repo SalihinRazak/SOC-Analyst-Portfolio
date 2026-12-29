@@ -28,6 +28,5 @@ Detects emails from known malicious sender IPs using a dynamic list. Easy to upd
 
 ## Notes
 
-- `ReplyToAddress` may be empty in some email events; the behaviour query handles this with `iff(isempty(...))`.
 - Hardcoded IOC list is intentional for the IOC-based query; behaviour-based query avoids hardcoded domains.
 - `T1566.001` (Spearphishing Attachment) is not used because the sample email contains a URL, not an attachment.
