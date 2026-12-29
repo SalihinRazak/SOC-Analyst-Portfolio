@@ -25,7 +25,7 @@ Microsoft Sentinel · KQL · Windows Event Logs · MITRE ATT&CK · GitHub
 2. **[Project 02: Phishing Email Investigation](./Project-02-Phishing-Investigation/)**
    - Focus: Phishing email header analysis, IOC extraction, SPF/DKIM/DMARC validation, MITRE ATT&CK mapping, and Sentinel KQL detection.
    - Verdict: Phishing Confirmed — Credential Harvesting (confidence: High)
-   - MITRE ATT&CK: `T1566.001` (Spearphishing Attachment), `T1566.002` (Spearphishing Link), `T1078` (Valid Accounts)
+   - MITRE ATT&CK: `T1566.002` (Spearphishing Link), `T1078` (Valid Accounts, potential impact)
 
 ## Certifications
 - CompTIA Security+
