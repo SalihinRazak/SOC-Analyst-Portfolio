@@ -3,7 +3,6 @@
 // MITRE ATT&CK: T1566.002 (Spearphishing Link)
 //
 // SCHEMA NOTE: Written for Microsoft Defender XDR / Sentinel EmailEvents.
-// Column `ReplyTo` is used (not `ReplyToAddress`).
 // Authentication check uses `AuthenticationDetails` — validate against your tenant schema.
 //
 // NOTE: Query logic reviewed against synthetic EmailEvents schema.
