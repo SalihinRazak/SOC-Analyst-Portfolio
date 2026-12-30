@@ -31,7 +31,7 @@ Investigate suspicious authentication activity (brute-force attempt followed by 
 | Event ID 4625 | Failed logon |
 | Event ID 4624 | Successful logon |
 | Threshold | >= 3 failed attempts |
-| Time window | 5 minutes between last failure and first success |
+| Time window | 5 minutes before each successful logon |
 | Expected output | Account + IP pairs matching pattern |
 | Limitations | False positives from password resets, service accounts, authorized tests |
 | Validation | Logic validated against sample CSV; not run in live tenant |
