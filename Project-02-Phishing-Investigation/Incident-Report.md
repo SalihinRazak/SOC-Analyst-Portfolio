@@ -4,7 +4,7 @@
 
 ## Executive Summary
 
-A suspicious email impersonating Microsoft 365 Security was reported by a user on 19 December 2026 (simulated). The email claimed the recipient's password would expire and directed them to a credential-harvesting URL. Analysis confirmed SPF, DKIM, and DMARC failures, a mismatch between the From and Reply-To domains, and a lookalike domain. The email is assessed as a phishing attempt (credential harvesting) and was quarantined. No evidence of successful credential compromise was found at time of investigation.
+A suspicious email impersonating Microsoft 365 Security was reported by a user on 19 December 2026 (simulated). The email claimed the recipient's password would expire and directed them to a credential-harvesting URL. Analysis confirmed SPF and DMARC failures, no DKIM signature, a mismatch between the From and Reply-To domains, and a lookalike domain. The email is assessed as a phishing attempt (credential harvesting) and was quarantined. No evidence of successful credential compromise was found at time of investigation.
 
 ## Incident Metadata
 
